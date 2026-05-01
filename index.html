@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IDO LOG</title>
+    <meta
+      name="description"
+      content="행동과 감정을 기록하고 타일로 흐름을 확인하는 미니멀 액티비티 앱"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>IDO LOG</h1>
+          <p class="subtitle">아무 생각 없이 기록하면, 나를 이해하게 되는 앱</p>
+        </div>
+        <div class="header-meta" aria-live="polite">
+          <span id="todayLabel"></span>
+        </div>
+      </header>
+
+      <section class="card insight-card" aria-label="감정 흐름 요약">
+        <h2>감정 흐름</h2>
+        <p id="insightText">최근 흐름을 계산하고 있어요.</p>
+      </section>
+
+      <section class="card" aria-label="감정 통계">
+        <div class="section-head">
+          <h2>감정 통계</h2>
+          <div class="segmented" role="group" aria-label="통계 기간 선택">
+            <button type="button" class="segment-btn is-active" data-range="7">7일</button>
+            <button type="button" class="segment-btn" data-range="30">30일</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-item">
+            <p class="stat-label">좋음</p>
+            <p class="stat-value" id="statGood">0</p>
+          </article>
+          <article class="stat-item">
+            <p class="stat-label">보통</p>
+            <p class="stat-value" id="statNeutral">0</p>
+          </article>
+          <article class="stat-item">
+            <p class="stat-label">힘듦</p>
+            <p class="stat-value" id="statBad">0</p>
+          </article>
+          <article class="stat-item">
+            <p class="stat-label">총 기록</p>
+            <p class="stat-value" id="statTotal">0</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" aria-label="주간 분석">
+        <div class="section-head">
+          <h2>주간 분석</h2>
+          <small>최근 8주 기준 완료일 수(기록이 있는 날짜)</small>
+        </div>
+        <div class="weekly-chart" id="weeklyChart" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>최근 90일 타일</h2>
+          <small>회색: 없음 / 초록: 좋음 / 노랑: 보통 / 빨강: 힘듦</small>
+        </div>
+        <div class="tile-grid" id="tileGrid" role="list" aria-label="날짜별 감정 타일"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2 id="timelineTitle">오늘 기록</h2>
+          <small id="timelineDateHint"></small>
+        </div>
+        <ul class="timeline-list" id="timelineList" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <button
+      id="openComposerBtn"
+      class="fab"
+      type="button"
+      aria-label="기록 추가"
+      title="기록 추가"
+    >
+      +
+    </button>
+
+    <div id="overlay" class="overlay hidden" aria-hidden="true">
+      <section
+        class="composer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="composerTitle"
+      >
+        <h2 id="composerTitle">기록 추가</h2>
+        <form id="entryForm">
+          <label for="contentInput">행동</label>
+          <input
+            id="contentInput"
+            name="content"
+            maxlength="120"
+            placeholder="예: 10분 산책"
+            required
+          />
+
+          <fieldset>
+            <legend>감정 선택</legend>
+            <div class="emotion-row">
+              <button type="button" class="emotion-btn" data-emotion="good">😄 좋음</button>
+              <button type="button" class="emotion-btn" data-emotion="neutral">😐 보통</button>
+              <button type="button" class="emotion-btn" data-emotion="bad">😩 힘듦</button>
+            </div>
+          </fieldset>
+
+          <p id="formError" class="form-error" aria-live="assertive"></p>
+
+          <div class="form-actions">
+            <button type="button" id="cancelBtn" class="ghost-btn">취소</button>
+            <button type="submit" class="primary-btn">저장</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
